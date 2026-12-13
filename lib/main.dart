@@ -382,7 +382,7 @@ class _TransactionFormState extends State<TransactionForm> {
                     onSelected: (_) => setState(() => category = c),
                   )).toList(),
                 ),
-              ] else ...[
+              ] else [
                 accountDropdown('From account', from, (v) => setState(() => from = v)),
                 accountDropdown('To account', to, (v) => setState(() => to = v)),
               ],
@@ -392,7 +392,7 @@ class _TransactionFormState extends State<TransactionForm> {
       fieldLabel('Date'), ListTile(contentPadding: EdgeInsets.zero, title: Text(DateFormat('yyyy-MM-dd').format(date)), trailing: const Icon(Icons.calendar_month), onTap: () async { final d = await showDatePicker(context: context, firstDate: DateTime(2000), lastDate: DateTime.now().add(const Duration(days: 365)), initialDate: date); if (d != null) setState(() => date = d); }),
       fieldLabel('Note'), TextField(controller: note, maxLines: 2, decoration: const InputDecoration(hintText: 'Optional')),
       const SizedBox(height: 22), FilledButton(onPressed: saving ? null : save, child: const Text('Save Transaction')),
-    ]);
+    )));
   }
   Widget accountDropdown(String label, int? selected, ValueChanged<int?> onChanged) => Padding(padding: const EdgeInsets.only(top: 16), child: DropdownButtonFormField<int>(value: selected, decoration: InputDecoration(labelText: label), items: widget.accounts.map((a) => DropdownMenuItem(value: a['id'] as int, child: Text('${a['name']} (${a['currency']})'))).toList(), onChanged: onChanged));
 }
