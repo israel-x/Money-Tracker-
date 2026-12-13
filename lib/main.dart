@@ -134,7 +134,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: BottomAppBar(
-        color: panel, shape: const CircularNotchedRectangle, notchMargin: 7,
+        color: panel, shape: const CircularNotchedRectangle(), notchMargin: 7,
         child: SizedBox(height: 62, child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
           nav(Icons.home_outlined, t('Home','መነሻ'), 0),
           nav(Icons.receipt_long_outlined, t('Transactions','ግብይቶች'), 1),
@@ -370,14 +370,22 @@ class _TransactionFormState extends State<TransactionForm> {
     return Scaffold(appBar: AppBar(title: const Text('Add Transaction'), leading: TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')), actions: [IconButton(onPressed: save, icon: const Icon(Icons.check))]), body: ListView(padding: const EdgeInsets.all(16), children: [
       SegmentedButton<String>(segments: const [ButtonSegment(value: 'Expense', label: Text('Expense')), ButtonSegment(value: 'Income', label: Text('Income')), ButtonSegment(value: 'Transfer', label: Text('Transfer'))], selected: {type}, onSelectionChanged: (v) => setState(() { type = v.first; })),
       const SizedBox(height: 18),
-      if (type != 'Transfer') ...[
-        Text('Category', style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 10),
-        Wrap(spacing: 8, runSpacing: 8, children: cats.map((c) => ChoiceChip(label: Text(c), selected: category == c, onSelected: (_) => setState(() => category = c))).toList()),
-      ] else ...[
-        accountDropdown('From account', from, (v) => setState(() => from = v)),
-        accountDropdown('To account', to, (v) => setState(() => to = v)),
-      ],
+              if (type != 'Transfer') ...[
+                fieldLabel('Category'),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: cats.map((c) => ChoiceChip(
+                    label: Text(c),
+                    selected: category == c,
+                    onSelected: (_) => setState(() => category = c),
+                  )).toList(),
+                ),
+              ] else ...[
+                accountDropdown('From account', from, (v) => setState(() => from = v)),
+                accountDropdown('To account', to, (v) => setState(() => to = v)),
+              ],
       fieldLabel('Amount'), TextField(controller: amount, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(hintText: '0.00')),
       if (type != 'Transfer') accountDropdown('Account', account, (v) => setState(() => account = v)),
       fieldLabel('Description'), TextField(controller: title, decoration: const InputDecoration(hintText: 'Merchant or transaction name')),
