@@ -382,7 +382,7 @@ class _TransactionFormState extends State<TransactionForm> {
                     onSelected: (_) => setState(() => category = c),
                   )).toList(),
                 ),
-              ] else ...[
+              ] else [
                 accountDropdown('From account', from, (v) => setState(() => from = v)),
                 accountDropdown('To account', to, (v) => setState(() => to = v)),
               ],
